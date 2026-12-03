@@ -83,4 +83,22 @@ describe('osi lint name and join guards', () => {
     assert.ok(empty.every((i) => i.severity === 'error'))
   })
 
+  it('flags undeclared to_columns the same way as from_columns', () => {
+    const orders = dataset({ id: 'ds1', name: 'orders', fields: [field('f1', 'id'), field('f2', 'customer_id')], primaryKey: ['id'] })
+    const customers = dataset({ id: 'ds2', name: 'customers', fields: [field('c1', 'id')], primaryKey: ['id'] })
+    const issues = lintModel(model({
+      datasets: [orders, customers],
+      relationships: [rel({
+        id: 'r1',
+        name: 'orders_customer',
+        fromDatasetId: 'ds1',
+        toDatasetId: 'ds2',
+        fromColumns: ['customer_id'],
+        toColumns: ['cust_id'],
+      })],
+    }))
+    const undeclared = issues.filter((i) => i.rule === 'undeclared-column' && i.message.includes('to'))
+    assert.equal(undeclared.length, 1, `expected to-column undeclared, got ${JSON.stringify(issues)}`)
+  })
+
 })

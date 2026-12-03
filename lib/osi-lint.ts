@@ -207,6 +207,17 @@ export function lintModel(model: OsiModel): LintIssue[] {
         })
       }
     }
+    const toDeclared = new Set(to.fields.map((f) => f.name))
+    for (const c of r.toColumns) {
+      if (c && toDeclared.size > 0 && !toDeclared.has(c)) {
+        issues.push({
+          severity: 'info',
+          rule: 'undeclared-column',
+          message: `关系「${r.name}」的 to 列「${c}」未在「${to.name}」的 fields 中声明`,
+          sel,
+        })
+      }
+    }
   }
   for (const [name, count] of relNames) {
     if (count > 1) {
