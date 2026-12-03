@@ -124,4 +124,22 @@ describe('osi lint name and join guards', () => {
     assert.equal(dup.length, 1, `expected duplicate metric name, got ${JSON.stringify(issues)}`)
   })
 
+  it('errors when a relationship has empty join columns', () => {
+    const a = dataset({ id: 'ds1', name: 'orders', description: 'ok' })
+    const b = dataset({ id: 'ds2', name: 'customers', source: 'analytics.public.c', description: 'ok' })
+    const issues = lintModel(model({
+      datasets: [a, b],
+      relationships: [rel({
+        id: 'r1',
+        name: 'orders_customer',
+        fromDatasetId: 'ds1',
+        toDatasetId: 'ds2',
+        fromColumns: [],
+        toColumns: [],
+      })],
+    }))
+    const emptyJoin = issues.filter((i) => i.rule === 'empty-join-columns')
+    assert.equal(emptyJoin.length, 1, `expected empty-join-columns, got ${JSON.stringify(issues)}`)
+    assert.equal(emptyJoin[0].severity, 'error')
+  })
 })

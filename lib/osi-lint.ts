@@ -200,6 +200,15 @@ export function lintModel(model: OsiModel): LintIssue[] {
         })
       }
     }
+    if (r.fromColumns.length === 0 || r.toColumns.length === 0) {
+      issues.push({
+        severity: 'error',
+        rule: 'empty-join-columns',
+        message: `关系「${r.name}」的 from_columns 或 to_columns 为空，无法建立连接`,
+        sel,
+      })
+    }
+
     // 引用列在声明字段中不存在（物理列可忽略，仅提示）
     const fromDeclared = new Set(from.fields.map((f) => f.name))
     for (const c of r.fromColumns) {
