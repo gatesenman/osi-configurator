@@ -153,7 +153,7 @@ export function lintModel(model: OsiModel): LintIssue[] {
   const dsById = new Map(model.datasets.map((d) => [d.id, d]))
   for (const r of model.relationships) {
     const sel: SelKey = `relationship:${r.id}`
-    relNames.set(r.name, (relNames.get(r.name) ?? 0) + 1)
+    relNames.set(nameKey(r.name), (relNames.get(nameKey(r.name)) ?? 0) + 1)
     checkName(r.name, '关系', sel, issues)
 
     const from = dsById.get(r.fromDatasetId)
@@ -239,7 +239,7 @@ export function lintModel(model: OsiModel): LintIssue[] {
   const metricNames = new Map<string, number>()
   for (const m of model.metrics) {
     const sel: SelKey = `metric:${m.id}`
-    metricNames.set(m.name, (metricNames.get(m.name) ?? 0) + 1)
+    metricNames.set(nameKey(m.name), (metricNames.get(nameKey(m.name)) ?? 0) + 1)
     checkName(m.name, '指标', sel, issues)
     if (m.dialects.length === 0 || m.dialects.every((d) => !d.expression.trim())) {
       issues.push({

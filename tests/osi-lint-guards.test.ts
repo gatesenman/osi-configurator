@@ -113,4 +113,15 @@ describe('osi lint name and join guards', () => {
     assert.equal(dup[0].severity, 'error')
   })
 
+  it('treats trimmed metric names as duplicates', () => {
+    const issues = lintModel(model({
+      metrics: [
+        metric({ id: 'm1', name: 'gmv' }),
+        metric({ id: 'm2', name: 'gmv ' }),
+      ],
+    }))
+    const dup = issues.filter((i) => i.rule === 'duplicate-name' && i.message.includes('指标'))
+    assert.equal(dup.length, 1, `expected duplicate metric name, got ${JSON.stringify(issues)}`)
+  })
+
 })
