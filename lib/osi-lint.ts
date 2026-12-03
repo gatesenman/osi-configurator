@@ -38,6 +38,11 @@ function checkName(name: string, kind: string, sel: SelKey, issues: LintIssue[])
   }
 }
 
+/** Trim + case-fold so "orders" / " Orders " count as the same name. */
+function nameKey(name: string): string {
+  return name.trim().toLowerCase()
+}
+
 /**
  * 语义级 Lint：官方 JSON Schema 之上的业务级检查。
  * Schema 校验保证结构合法；Lint 保证语义层「好用」——
@@ -53,7 +58,7 @@ export function lintModel(model: OsiModel): LintIssue[] {
   const dsNames = new Map<string, number>()
   for (const ds of model.datasets) {
     const sel: SelKey = `dataset:${ds.id}`
-    dsNames.set(ds.name, (dsNames.get(ds.name) ?? 0) + 1)
+    dsNames.set(nameKey(ds.name), (dsNames.get(nameKey(ds.name)) ?? 0) + 1)
     checkName(ds.name, '数据集', sel, issues)
 
     if (ds.primaryKey.length === 0) {
@@ -85,7 +90,7 @@ export function lintModel(model: OsiModel): LintIssue[] {
     const fieldNames = new Map<string, number>()
     for (const f of ds.fields) {
       const fSel: SelKey = `field:${f.id}`
-      fieldNames.set(f.name, (fieldNames.get(f.name) ?? 0) + 1)
+      fieldNames.set(nameKey(f.name), (fieldNames.get(nameKey(f.name)) ?? 0) + 1)
       checkName(f.name, '字段', fSel, issues)
       if (f.dialects.length === 0 || f.dialects.every((d) => !d.expression.trim())) {
         issues.push({

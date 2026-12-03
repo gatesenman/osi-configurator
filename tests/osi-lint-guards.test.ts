@@ -101,4 +101,16 @@ describe('osi lint name and join guards', () => {
     assert.equal(undeclared.length, 1, `expected to-column undeclared, got ${JSON.stringify(issues)}`)
   })
 
+  it('treats trimmed and case-insensitive names as duplicates', () => {
+    const issues = lintModel(model({
+      datasets: [
+        dataset({ id: 'ds1', name: 'orders', description: 'ok' }),
+        dataset({ id: 'ds2', name: ' Orders ', source: 'analytics.public.o2', description: 'ok' }),
+      ],
+    }))
+    const dup = issues.filter((i) => i.rule === 'duplicate-name' && i.message.includes('数据集'))
+    assert.equal(dup.length, 1, `expected duplicate dataset name, got ${JSON.stringify(issues)}`)
+    assert.equal(dup[0].severity, 'error')
+  })
+
 })
