@@ -18,7 +18,17 @@ const SNAKE_CASE = /^[a-z][a-z0-9_]*$/
 const AGG_HINT = /\b(sum|count|avg|min|max|median|percentile|count_distinct|approx)\s*\(/i
 
 function checkName(name: string, kind: string, sel: SelKey, issues: LintIssue[]) {
-  if (name && !SNAKE_CASE.test(name)) {
+  if (!name || !name.trim()) {
+    issues.push({
+      severity: 'error',
+      rule: 'empty-name',
+      message: `${kind}名称为空，消费方无法引用该实体`,
+      sel,
+    })
+    return
+  }
+  const trimmed = name.trim()
+  if (!SNAKE_CASE.test(trimmed)) {
     issues.push({
       severity: 'warning',
       rule: 'naming-convention',

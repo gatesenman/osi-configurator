@@ -1,0 +1,86 @@
+import { describe, it } from 'node:test'
+import assert from 'node:assert/strict'
+import type { OsiModel, OsiDataset, OsiField, OsiRelationship, OsiMetric, OsiAiContext } from '../lib/osi-types.ts'
+import { lintModel } from '../lib/osi-lint.ts'
+
+const ai = (): OsiAiContext => ({
+  enabled: false,
+  mode: 'structured',
+  text: '',
+  instructions: '',
+  synonyms: [],
+  examples: [],
+  extra: '',
+})
+
+function field(id: string, name: string, expr = 'id'): OsiField {
+  return {
+    id,
+    name,
+    dialects: [{ id: `${id}-d`, dialect: 'ANSI_SQL', expression: expr }],
+    dimensionMode: 'none',
+    label: '',
+    description: '',
+    aiContext: ai(),
+    customExtensions: [],
+  }
+}
+
+function dataset(partial: Partial<OsiDataset> & Pick<OsiDataset, 'id' | 'name'>): OsiDataset {
+  return {
+    source: 'analytics.public.t',
+    primaryKey: ['id'],
+    uniqueKeys: [],
+    description: 'ok',
+    aiContext: ai(),
+    fields: [field(`${partial.id}-id`, 'id')],
+    customExtensions: [],
+    ...partial,
+  }
+}
+
+function rel(partial: Partial<OsiRelationship> & Pick<OsiRelationship, 'id' | 'name' | 'fromDatasetId' | 'toDatasetId'>): OsiRelationship {
+  return {
+    fromColumns: ['id'],
+    toColumns: ['id'],
+    aiContext: ai(),
+    customExtensions: [],
+    ...partial,
+  }
+}
+
+function metric(partial: Partial<OsiMetric> & Pick<OsiMetric, 'id' | 'name'>): OsiMetric {
+  return {
+    dialects: [{ id: `${partial.id}-d`, dialect: 'ANSI_SQL', expression: 'SUM(amount)' }],
+    description: 'ok',
+    aiContext: ai(),
+    customExtensions: [],
+    ...partial,
+  }
+}
+
+function model(partial: Partial<OsiModel> = {}): OsiModel {
+  const ds = dataset({ id: 'ds1', name: 'orders' })
+  return {
+    name: 'sales_model',
+    description: 'ok',
+    aiContext: ai(),
+    datasets: [ds],
+    relationships: [],
+    metrics: [],
+    customExtensions: [],
+    ...partial,
+  }
+}
+
+describe('osi lint name and join guards', () => {
+  it('flags empty and whitespace-only dataset or field names', () => {
+    const issues = lintModel(model({
+      datasets: [dataset({ id: 'ds1', name: '   ', fields: [field('f1', '')], description: 'ok' })],
+    }))
+    const empty = issues.filter((i) => i.rule === 'empty-name')
+    assert.ok(empty.length >= 2, `expected empty-name issues, got ${JSON.stringify(issues)}`)
+    assert.ok(empty.every((i) => i.severity === 'error'))
+  })
+
+})
