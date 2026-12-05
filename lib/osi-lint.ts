@@ -18,7 +18,17 @@ const SNAKE_CASE = /^[a-z][a-z0-9_]*$/
 const AGG_HINT = /\b(sum|count|avg|min|max|median|percentile|count_distinct|approx)\s*\(/i
 
 function checkName(name: string, kind: string, sel: SelKey, issues: LintIssue[]) {
-  if (name && !SNAKE_CASE.test(name)) {
+  if (!name || !name.trim()) {
+    issues.push({
+      severity: 'error',
+      rule: 'empty-name',
+      message: `${kind}名称为空，消费方无法引用该实体`,
+      sel,
+    })
+    return
+  }
+  const trimmed = name.trim()
+  if (!SNAKE_CASE.test(trimmed)) {
     issues.push({
       severity: 'warning',
       rule: 'naming-convention',
@@ -26,6 +36,11 @@ function checkName(name: string, kind: string, sel: SelKey, issues: LintIssue[])
       sel,
     })
   }
+}
+
+/** Trim + case-fold so "orders" / " Orders " count as the same name. */
+function nameKey(name: string): string {
+  return name.trim().toLowerCase()
 }
 
 /**
@@ -43,7 +58,7 @@ export function lintModel(model: OsiModel): LintIssue[] {
   const dsNames = new Map<string, number>()
   for (const ds of model.datasets) {
     const sel: SelKey = `dataset:${ds.id}`
-    dsNames.set(ds.name, (dsNames.get(ds.name) ?? 0) + 1)
+    dsNames.set(nameKey(ds.name), (dsNames.get(nameKey(ds.name)) ?? 0) + 1)
     checkName(ds.name, '数据集', sel, issues)
 
     if (ds.primaryKey.length === 0) {
@@ -75,7 +90,7 @@ export function lintModel(model: OsiModel): LintIssue[] {
     const fieldNames = new Map<string, number>()
     for (const f of ds.fields) {
       const fSel: SelKey = `field:${f.id}`
-      fieldNames.set(f.name, (fieldNames.get(f.name) ?? 0) + 1)
+      fieldNames.set(nameKey(f.name), (fieldNames.get(nameKey(f.name)) ?? 0) + 1)
       checkName(f.name, '字段', fSel, issues)
       if (f.dialects.length === 0 || f.dialects.every((d) => !d.expression.trim())) {
         issues.push({
@@ -138,7 +153,7 @@ export function lintModel(model: OsiModel): LintIssue[] {
   const dsById = new Map(model.datasets.map((d) => [d.id, d]))
   for (const r of model.relationships) {
     const sel: SelKey = `relationship:${r.id}`
-    relNames.set(r.name, (relNames.get(r.name) ?? 0) + 1)
+    relNames.set(nameKey(r.name), (relNames.get(nameKey(r.name)) ?? 0) + 1)
     checkName(r.name, '关系', sel, issues)
 
     const from = dsById.get(r.fromDatasetId)
@@ -185,6 +200,15 @@ export function lintModel(model: OsiModel): LintIssue[] {
         })
       }
     }
+    if (r.fromColumns.length === 0 || r.toColumns.length === 0) {
+      issues.push({
+        severity: 'error',
+        rule: 'empty-join-columns',
+        message: `关系「${r.name}」的 from_columns 或 to_columns 为空，无法建立连接`,
+        sel,
+      })
+    }
+
     // 引用列在声明字段中不存在（物理列可忽略，仅提示）
     const fromDeclared = new Set(from.fields.map((f) => f.name))
     for (const c of r.fromColumns) {
@@ -193,6 +217,17 @@ export function lintModel(model: OsiModel): LintIssue[] {
           severity: 'info',
           rule: 'undeclared-column',
           message: `关系「${r.name}」的 from 列「${c}」未在「${from.name}」的 fields 中声明`,
+          sel,
+        })
+      }
+    }
+    const toDeclared = new Set(to.fields.map((f) => f.name))
+    for (const c of r.toColumns) {
+      if (c && toDeclared.size > 0 && !toDeclared.has(c)) {
+        issues.push({
+          severity: 'info',
+          rule: 'undeclared-column',
+          message: `关系「${r.name}」的 to 列「${c}」未在「${to.name}」的 fields 中声明`,
           sel,
         })
       }
@@ -213,7 +248,7 @@ export function lintModel(model: OsiModel): LintIssue[] {
   const metricNames = new Map<string, number>()
   for (const m of model.metrics) {
     const sel: SelKey = `metric:${m.id}`
-    metricNames.set(m.name, (metricNames.get(m.name) ?? 0) + 1)
+    metricNames.set(nameKey(m.name), (metricNames.get(nameKey(m.name)) ?? 0) + 1)
     checkName(m.name, '指标', sel, issues)
     if (m.dialects.length === 0 || m.dialects.every((d) => !d.expression.trim())) {
       issues.push({
