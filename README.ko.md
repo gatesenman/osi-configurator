@@ -36,11 +36,15 @@ Open Semantic Interchange 모델의 시각 구성기
 
 ## 요구 사항
 
+```bash
 pnpm install
+```
 
 ## 설치
 
+```bash
 pnpm install
+```
 
 ## 구성
 

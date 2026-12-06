@@ -36,11 +36,15 @@ Visueller Konfigurator für Open-Semantic-Interchange-Modelle
 
 ## Voraussetzungen
 
+```bash
 pnpm install
+```
 
 ## Installation
 
+```bash
 pnpm install
+```
 
 ## Konfiguration
 
