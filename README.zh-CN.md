@@ -40,11 +40,15 @@ Open Semantic Interchange（OSI）标准的可视化配置器：左侧表单配�
 
 ## 运行环境
 
+```bash
 pnpm install
+```
 
 ## 安装
 
+```bash
 pnpm install
+```
 
 ## 配置
 

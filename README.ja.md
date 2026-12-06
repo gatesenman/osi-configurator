@@ -36,11 +36,15 @@ Open Semantic Interchange モデルの視覚コンフィギュレーター
 
 ## 動作環境
 
+```bash
 pnpm install
+```
 
 ## インストール
 
+```bash
 pnpm install
+```
 
 ## 設定
 

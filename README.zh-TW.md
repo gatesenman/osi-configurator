@@ -8,7 +8,7 @@ OSI（Open Semantic Interchange）語義模型可視化配置器
 
 Open Semantic Interchange（OSI）標準的可視化配置器：左側表單配置語義模型，右側實時生成符合官方 JSON Schema（v0.2.0.dev0）的 YAML / JSON 規範文件。適用於爲 BI、AI 分析工具定義統一的語義層（資料集、維度、指標、關係與 AI 上下文）。
 
-> 詳細文檔見 [Wiki](docs/wiki/Home.md)：[快速上手](docs/wiki/快速上手.md) · [OSI 規範對齊](docs/wiki/OSI-規範對齊.md) · [AI 生成與局部調整](docs/wiki/AI-生成與局部調整.md) · [功能指南](docs/wiki/功能指南.md)
+> 詳細文檔見 [Wiki](docs/wiki/Home.md)：[快速上手](docs/wiki/快速上手.md) · [OSI 規範對齊](docs/wiki/OSI-规范对齐.md) · [AI 生成與局部調整](docs/wiki/AI-生成与局部调整.md) · [功能指南](docs/wiki/功能指南.md)
 
 嚴格對齊官方 [open-semantic-interchange/OSI](https://github.com/open-semantic-interchange/OSI) 倉庫的 `osi-schema.json`，不多不少：
 
@@ -40,17 +40,21 @@ Open Semantic Interchange（OSI）標準的可視化配置器：左側表單配�
 
 ## 執行環境
 
+```bash
 pnpm install
+```
 
 ## 安裝
 
+```bash
 pnpm install
+```
 
 ## 設定
 
 Open Semantic Interchange（OSI）標準的可視化配置器：左側表單配置語義模型，右側實時生成符合官方 JSON Schema（v0.2.0.dev0）的 YAML / JSON 規範文件。適用於爲 BI、AI 分析工具定義統一的語義層（資料集、維度、指標、關係與 AI 上下文）。
 
-> 詳細文檔見 [Wiki](docs/wiki/Home.md)：[快速上手](docs/wiki/快速上手.md) · [OSI 規範對齊](docs/wiki/OSI-規範對齊.md) · [AI 生成與局部調整](docs/wiki/AI-生成與局部調整.md) · [功能指南](docs/wiki/功能指南.md)
+> 詳細文檔見 [Wiki](docs/wiki/Home.md)：[快速上手](docs/wiki/快速上手.md) · [OSI 規範對齊](docs/wiki/OSI-规范对齐.md) · [AI 生成與局部調整](docs/wiki/AI-生成与局部调整.md) · [功能指南](docs/wiki/功能指南.md)
 
 ## 技術棧
 
