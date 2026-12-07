@@ -6,7 +6,7 @@ OSI（Open Semantic Interchange）語義模型可視化配置器
 
 **最新發行版:** [v0.3.0](https://github.com/gatesenman/osi-configurator/releases/tag/v0.3.0)
 
-Open Semantic Interchange（OSI）標準的可視化配置器：左側表單配置語義模型，右側實時生成符合官方 JSON Schema（v0.2.0.dev0）的 YAML / JSON 規範文件。適用於爲 BI、AI 分析工具定義統一的語義層（資料集、維度、指標、關係與 AI 上下文）。
+Open Semantic Interchange（OSI）標準的可視化配置器：左側表單配置語義模型，右側即時生成符合官方 JSON Schema（v0.2.0.dev0）的 YAML / JSON 規範文件。適用於爲 BI、AI 分析工具定義統一的語義層（資料集、維度、指標、關係與 AI 上下文）。
 
 > 詳細文檔見 [Wiki](docs/wiki/Home.md)：[快速上手](docs/wiki/快速上手.md) · [OSI 規範對齊](docs/wiki/OSI-规范对齐.md) · [AI 生成與局部調整](docs/wiki/AI-生成与局部调整.md) · [功能指南](docs/wiki/功能指南.md)
 
@@ -14,9 +14,9 @@ Open Semantic Interchange（OSI）標準的可視化配置器：左側表單配�
 
 ## 介面截圖
 
-![主介面：左側表單編輯，右側實時生成 OSI 規範](docs/screenshots/overview.png)
+![主介面：左側表單編輯，右側即時生成 OSI 規範](docs/screenshots/overview.png)
 
-*主介面：左側表單編輯，右側實時生成 OSI 規範*
+*主介面：左側表單編輯，右側即時生成 OSI 規範*
 
 ![AI 局部調整：只生成操作列表](docs/screenshots/ai-panel.png)
 
@@ -30,9 +30,9 @@ Open Semantic Interchange（OSI）標準的可視化配置器：左側表單配�
 
 *版本快照*
 
-![廠商擴展](docs/screenshots/vendor-extensions.png)
+![廠商擴充](docs/screenshots/vendor-extensions.png)
 
-*廠商擴展*
+*廠商擴充*
 
 ![指標表達式與 JSON 視圖](docs/screenshots/metrics-json.png)
 
@@ -52,7 +52,7 @@ pnpm install
 
 ## 設定
 
-Open Semantic Interchange（OSI）標準的可視化配置器：左側表單配置語義模型，右側實時生成符合官方 JSON Schema（v0.2.0.dev0）的 YAML / JSON 規範文件。適用於爲 BI、AI 分析工具定義統一的語義層（資料集、維度、指標、關係與 AI 上下文）。
+Open Semantic Interchange（OSI）標準的可視化配置器：左側表單配置語義模型，右側即時生成符合官方 JSON Schema（v0.2.0.dev0）的 YAML / JSON 規範文件。適用於爲 BI、AI 分析工具定義統一的語義層（資料集、維度、指標、關係與 AI 上下文）。
 
 > 詳細文檔見 [Wiki](docs/wiki/Home.md)：[快速上手](docs/wiki/快速上手.md) · [OSI 規範對齊](docs/wiki/OSI-规范对齐.md) · [AI 生成與局部調整](docs/wiki/AI-生成与局部调整.md) · [功能指南](docs/wiki/功能指南.md)
 
