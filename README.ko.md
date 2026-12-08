@@ -78,8 +78,3 @@ Open Semantic Interchange(OSI) 표준의 시각 구성기입니다. 왼쪽 양�
 ```bash
 curl -s https://api.github.com/repos/gatesenman/osi-configurator/releases/latest | python3 -c "import sys,json; d=json.load(sys.stdin); print(d.get('tag_name'), d.get('html_url'))"
 ```
-
-## 版权说明
-
-Copyright © 2026 gaosichun540（ken · https://x.com/gaosichun540）
-
