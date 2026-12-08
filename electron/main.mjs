@@ -1,3 +1,4 @@
+import { createRequire } from 'module';
 import { app, BrowserWindow, protocol, net, shell } from 'electron'
 import path from 'node:path'
 import fs from 'node:fs'
@@ -77,3 +78,24 @@ app.on('window-all-closed', () => {
   // macOS 惯例：关闭全部窗口后应用常驻 Dock
   if (process.platform !== 'darwin') app.quit()
 })
+
+/* gatesenman: version-check + online-update + copyright */
+try {
+  const __gsuRequire = createRequire(import.meta.url);
+  const __gsu = __gsuRequire("./gatesenmanUpdateBridge.cjs");
+  const __electron = __gsuRequire('electron');
+  const __pkg = __gsuRequire("../package.json");
+  __gsu.registerGatesenmanUpdates({
+    app: __electron.app,
+    Menu: __electron.Menu,
+    dialog: __electron.dialog,
+    shell: __electron.shell,
+    ipcMain: __electron.ipcMain,
+    owner: 'gatesenman',
+    repo: "osi-configurator",
+    productName: __pkg.productName || __pkg.name || "osi-configurator",
+  });
+} catch (e) {
+  console.warn('[gatesenman-update] bridge failed', e);
+}
+
